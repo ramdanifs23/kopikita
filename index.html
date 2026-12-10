@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KopiKita | Katalog Kopi</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- HEADER -->
+    <header class="site-header">
+        <a href="#" class="brand"><span class="logo-dot"></span> KopiKita</a>
+
+        <nav>
+            <a href="#">Beranda</a>
+            <a href="#katalog">Katalog</a>
+            <a href="#promo">Promo</a>
+            <a href="#tentang">Tentang</a>
+        </nav>
+
+        <div class="header-actions">
+            <button class="cart-button" id="cartButton" aria-label="Buka keranjang">
+                🛒 <span id="cartCount">0</span>
+            </button>
+            <a href="#katalog" class="login-pill">Pesan sekarang</a>
+        </div>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1 class="hero-logo">KOPIKITA</h1>
+            <h2>Toko kopi online</h2>
+            <p>
+                Langsung ke depan pintu Anda. Biji kopi kami baru
+                disangrai setelah pesanan masuk, lalu dikirim di hari yang sama.
+            </p>
+
+            <div class="hero-buttons">
+                <a href="#katalog" class="btn-dark">Lihat katalog →</a>
+                <a href="#tentang" class="btn-light">Tentang kami</a>
+            </div>
+
+            <div class="stats">
+                <div><small>Menu</small><strong>+6</strong></div>
+                <div><small>Pelanggan</small><strong>+340</strong></div>
+                <div><small>Pesanan</small><strong>+1000</strong></div>
+            </div>
+        </div>
+
+        <div class="hero-visual">
+            <div class="hero-panel"></div>
+            <div class="hero-cup"><img src="images/americano.png" alt="Americano dingin"></div>
+        </div>
+    </section>
+
+    <!-- PITA MIRING -->
+    <div class="ribbon" aria-hidden="true">
+        <div class="ribbon-track">
+            <span>K o p i K i t a</span><span>K o p i K i t a</span><span>K o p i K i t a</span>
+            <span>K o p i K i t a</span><span>K o p i K i t a</span><span>K o p i K i t a</span>
+            <span>K o p i K i t a</span><span>K o p i K i t a</span>
+        </div>
+    </div>
+
+    <!-- KATALOG -->
+    <main class="catalog-section" id="katalog">
+
+        <div class="section-heading">
+            <h2>Jelajahi menu kami</h2>
+            <p>Pilihan espresso klasik, kopi susu andalan, dan minuman non-kopi untuk setiap suasana.</p>
+        </div>
+
+        <div class="toolbar">
+            <div class="filters" id="categoryFilters">
+                <button class="filter active" data-category="Semua">Semua</button>
+                <button class="filter" data-category="Espresso">Espresso</button>
+                <button class="filter" data-category="Susu">Kopi Susu</button>
+                <button class="filter" data-category="Non-Kopi">Non-Kopi</button>
+            </div>
+
+            <input type="search" id="searchInput" placeholder="Cari menu kopi..." aria-label="Cari menu">
+        </div>
+
+        <p id="resultInfo" class="result-info"></p>
+
+        <div class="product-grid" id="productGrid"></div>
+    </main>
+
+    <!-- BANNER -->
+    <section class="banner">
+        <h2>Coba menu terbaik<br>kami hari ini</h2>
+        <a href="#katalog" class="btn-dark">Lihat katalog →</a>
+        <div class="banner-art">🫘</div>
+    </section>
+
+    <!-- PROMO -->
+    <section class="promo" id="promo">
+        <h2>Promo <span>akhir pekan</span></h2>
+        <p>Nikmati diskon 20% untuk menu pilihan setiap Sabtu dan Minggu.</p>
+
+        <div class="promo-grid">
+            <article class="promo-card">
+                <span class="badge">%20</span>
+                <div class="promo-art"><img src="images/cappuccino.png" alt="Cappuccino"></div>
+                <small>Espresso</small>
+                <h3>Cappuccino</h3>
+                <p><s>Rp26.000</s> <strong>Rp20.800</strong></p>
+            </article>
+            <article class="promo-card">
+                <span class="badge">%20</span>
+                <div class="promo-art"><img src="images/kopi-susu-gula-aren.png" alt="Kopi Susu Gula Aren"></div>
+                <small>Kopi Susu</small>
+                <h3>Kopi Susu Gula Aren</h3>
+                <p><s>Rp24.000</s> <strong>Rp19.200</strong></p>
+            </article>
+            <article class="promo-card">
+                <span class="badge">%20</span>
+                <div class="promo-art"><img src="images/matcha-latte.png" alt="Matcha Latte"></div>
+                <small>Non-Kopi</small>
+                <h3>Matcha Latte</h3>
+                <p><s>Rp25.000</s> <strong>Rp20.000</strong></p>
+            </article>
+        </div>
+    </section>
+
+    <!-- TENTANG -->
+    <section class="about" id="tentang">
+        <div class="about-art"><img src="images/cappuccino.png" alt="Cappuccino"></div>
+
+        <div class="about-text">
+            <h2>Kami peduli pada kualitas <strong>produk kami</strong></h2>
+            <p>
+                KopiKita adalah katalog dan pemesanan kopi yang memudahkan Anda
+                melihat menu, memilih varian, dan menyusun pesanan lewat keranjang.
+            </p>
+
+            <div class="features">
+                <div class="feature"><span class="f-icon">💬</span><div><h3>Komunitas aktif</h3><p>Mudah dihubungi kapan saja.</p></div></div>
+                <div class="feature"><span class="f-icon dark">📦</span><div><h3>Kemasan rapi</h3><p>Dikemas aman sampai tujuan.</p></div></div>
+                <div class="feature"><span class="f-icon">⭐</span><div><h3>Kualitas premium</h3><p>Kopi pilihan sesuai harapan Anda.</p></div></div>
+                <div class="feature"><span class="f-icon">🌱</span><div><h3>Bahan terbaik</h3><p>Dibuat dari bahan berkualitas.</p></div></div>
+            </div>
+
+            <a href="#katalog" class="btn-dark">Lihat katalog →</a>
+        </div>
+    </section>
+
+    <!-- NEWSLETTER -->
+    <section class="newsletter">
+        <h2>Gabung dan dapatkan diskon 25%</h2>
+        <p>Berlangganan newsletter kami untuk mendapat kode diskon 25%.</p>
+
+        <form id="newsletterForm" class="newsletter-form">
+            <input type="email" id="newsletterEmail" placeholder="Alamat email" required aria-label="Alamat email">
+            <button type="submit">Berlangganan</button>
+        </form>
+        <p id="newsletterMessage" class="newsletter-message"></p>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="footer-cols">
+            <div><h4>Privasi</h4><a href="#">Syarat penggunaan</a><a href="#">Kebijakan privasi</a><a href="#">Cookie</a></div>
+            <div><h4>Layanan</h4><a href="#katalog">Katalog</a><a href="#katalog">Pesan dulu</a><a href="#katalog">Menu</a></div>
+            <div><h4>Tentang kami</h4><a href="#">Temukan lokasi</a><a href="#tentang">Tentang</a><a href="#tentang">Cerita kami</a></div>
+            <div><h4>Informasi</h4><a href="#">Harga</a><a href="#">Karier</a><a href="#">Jual produk Anda</a></div>
+            <div><h4>Media sosial</h4><a href="#">Instagram</a><a href="#">Facebook</a><a href="#">YouTube</a></div>
+        </div>
+        <div class="footer-bottom">© 2026 KopiKita</div>
+    </footer>
+
+    <!-- PANEL KERANJANG -->
+    <aside class="cart-panel" id="cartPanel" aria-hidden="true">
+        <div class="cart-header">
+            <h2>Keranjang Pesanan</h2>
+            <button id="closeCart" class="close-button" aria-label="Tutup keranjang">✕</button>
+        </div>
+
+        <div id="cartItems" class="cart-items">
+            <p class="empty-cart">Keranjang masih kosong.</p>
+        </div>
+
+        <div class="cart-footer">
+            <div class="total-row">
+                <span>Total Harga</span>
+                <strong id="cartTotal">Rp0</strong>
+            </div>
+            <button id="checkoutButton" class="checkout-button" disabled>Lanjutkan Pesanan</button>
+            <p id="cartMessage" class="cart-message"></p>
+        </div>
+    </aside>
+
+    <div class="overlay" id="overlay"></div>
+    <div class="toast" id="toast"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
