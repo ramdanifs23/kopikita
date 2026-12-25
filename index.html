@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>KopiKita | Katalog Kopi</title>
+    <title>KopiKita | Toko Kopi Online</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -11,79 +11,175 @@
 </head>
 <body>
 
-    <!-- HEADER -->
+    <!-- HEADER DUA BARIS -->
     <header class="site-header">
-        <a href="#" class="brand"><span class="logo-dot"></span> KopiKita</a>
+        <div class="header-top">
+            <a href="#" class="brand">
+                <span class="brand-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M17 8h1a4 4 0 0 1 0 8h-1"/>
+                        <path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/>
+                        <path d="M6 2v3M10 2v3M14 2v3"/>
+                    </svg>
+                </span>
+                <span>Kopi<strong>Kita</strong></span>
+            </a>
 
-        <nav>
-            <a href="#">Beranda</a>
-            <a href="#katalog">Katalog</a>
-            <a href="#promo">Promo</a>
-            <a href="#tentang">Tentang</a>
-        </nav>
+            <div class="search-box">
+                <input type="search" id="searchInput" placeholder="Cari kopi favoritmu..." aria-label="Cari menu kopi">
+                <span class="search-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="11" cy="11" r="7"/>
+                        <path d="m20 20-3.5-3.5"/>
+                    </svg>
+                </span>
+            </div>
 
-        <div class="header-actions">
-            <button class="cart-button" id="cartButton" aria-label="Buka keranjang">
-                🛒 <span id="cartCount">0</span>
-            </button>
-            <a href="#katalog" class="login-pill">Pesan sekarang</a>
+            <div class="header-icons">
+                <a href="#newsletter" class="icon-btn" aria-label="Akun dan newsletter" title="Newsletter">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                        <circle cx="12" cy="8" r="4"/>
+                        <path d="M4 20c1.5-4 5-6 8-6s6.5 2 8 6"/>
+                    </svg>
+                </a>
+                <button type="button" class="icon-btn" id="wishlistFilterBtn" aria-label="Lihat menu favorit" title="Menu Favorit">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                        <path d="M12 20.5s-7.5-4.8-9.5-9.2C1 7.8 3.4 4.5 7 4.5c2 0 3.7 1 5 2.6 1.3-1.6 3-2.6 5-2.6 3.6 0 6 3.3 4.5 6.8-2 4.4-9.5 9.2-9.5 9.2Z"/>
+                    </svg>
+                    <span class="icon-badge" id="wishlistCount">0</span>
+                </button>
+                <button type="button" class="icon-btn" id="cartButton" aria-label="Buka keranjang" title="Keranjang">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                        <circle cx="9" cy="20" r="1.5"/>
+                        <circle cx="18" cy="20" r="1.5"/>
+                        <path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h8.2a2 2 0 0 0 2-1.6L21 8H6"/>
+                    </svg>
+                    <span class="icon-badge" id="cartCount">0</span>
+                </button>
+            </div>
+        </div>
+
+        <div class="header-bottom">
+            <div class="category-dropdown-wrap">
+                <button type="button" class="all-cat-btn" id="allCategoriesBtn" aria-expanded="false">
+                    <span aria-hidden="true">☰</span>
+                    <span>Semua Kategori</span>
+                    <span class="chevron" aria-hidden="true">⌄</span>
+                </button>
+                <div class="category-dropdown" id="categoryDropdown">
+                    <button type="button" data-category="Semua">Semua Menu</button>
+                    <button type="button" data-category="Espresso">Espresso</button>
+                    <button type="button" data-category="Susu">Kopi Susu</button>
+                    <button type="button" data-category="Non-Kopi">Non-Kopi</button>
+                    <button type="button" data-category="Favorit">Menu Favorit</button>
+                </div>
+            </div>
+
+            <nav class="main-nav" aria-label="Navigasi utama">
+                <a href="#" class="active">Beranda</a>
+                <a href="#katalog">Katalog</a>
+                <a href="#promo">Promo</a>
+                <a href="#bestseller">Best Seller</a>
+                <a href="#tentang">Tentang</a>
+            </nav>
         </div>
     </header>
 
-    <!-- HERO -->
-    <section class="hero">
-        <div class="hero-content">
-            <h1 class="hero-logo">KOPIKITA</h1>
-            <h2>Toko kopi online</h2>
-            <p>
-                Langsung ke depan pintu Anda. Biji kopi kami baru
-                disangrai setelah pesanan masuk, lalu dikirim di hari yang sama.
-            </p>
+    <!-- HERO BANNER -->
+    <section class="hero-wrapper">
+        <div class="hero-banner">
+            <div class="hero-content">
+                <h1 id="heroTitle">Kopi Premium<br><span>Untuk Hari Lebih Baik</span></h1>
+                <p id="heroSubtitle">Rasa Pekat. Aroma Segar. Disangrai baru saat pesanan masuk.</p>
+                <a href="#katalog" class="btn-primary">Pesan Sekarang →</a>
 
-            <div class="hero-buttons">
-                <a href="#katalog" class="btn-dark">Lihat katalog →</a>
-                <a href="#tentang" class="btn-light">Tentang kami</a>
+                <div class="hero-dots" id="heroDots" role="tablist" aria-label="Slide hero">
+                    <button type="button" class="dot active" data-slide="0" aria-label="Slide 1"></button>
+                    <button type="button" class="dot" data-slide="1" aria-label="Slide 2"></button>
+                    <button type="button" class="dot" data-slide="2" aria-label="Slide 3"></button>
+                </div>
             </div>
 
-            <div class="stats">
-                <div><small>Menu</small><strong>+6</strong></div>
-                <div><small>Pelanggan</small><strong>+340</strong></div>
-                <div><small>Pesanan</small><strong>+1000</strong></div>
+            <div class="hero-visual">
+                <div class="hero-glow"></div>
+                <img id="heroImage" src="images/cappuccino.png" alt="Cappuccino KopiKita">
             </div>
-        </div>
-
-        <div class="hero-visual">
-            <div class="hero-panel"></div>
-            <div class="hero-cup"><img src="images/americano.png" alt="Americano dingin"></div>
         </div>
     </section>
 
-    <!-- PITA MIRING -->
-    <div class="ribbon" aria-hidden="true">
-        <div class="ribbon-track">
-            <span>K o p i K i t a</span><span>K o p i K i t a</span><span>K o p i K i t a</span>
-            <span>K o p i K i t a</span><span>K o p i K i t a</span><span>K o p i K i t a</span>
-            <span>K o p i K i t a</span><span>K o p i K i t a</span>
-        </div>
-    </div>
-
-    <!-- KATALOG -->
-    <main class="catalog-section" id="katalog">
-
-        <div class="section-heading">
-            <h2>Jelajahi menu kami</h2>
-            <p>Pilihan espresso klasik, kopi susu andalan, dan minuman non-kopi untuk setiap suasana.</p>
+    <!-- KATEGORI MENU -->
+    <section class="section-container" id="kategori">
+        <div class="section-title-line">
+            <h2>Kategori Menu</h2>
         </div>
 
-        <div class="toolbar">
-            <div class="filters" id="categoryFilters">
-                <button class="filter active" data-category="Semua">Semua</button>
-                <button class="filter" data-category="Espresso">Espresso</button>
-                <button class="filter" data-category="Susu">Kopi Susu</button>
-                <button class="filter" data-category="Non-Kopi">Non-Kopi</button>
-            </div>
+        <div class="category-grid" id="categoryFilters">
+            <button type="button" class="category-card active" data-category="Semua">
+                <span class="cat-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                        <ellipse cx="12" cy="12" rx="6" ry="9" transform="rotate(28 12 12)"/>
+                        <path d="M15.5 6.5c-2.5 2-3.5 5-4 11"/>
+                    </svg>
+                </span>
+                <span>Semua Menu</span>
+            </button>
 
-            <input type="search" id="searchInput" placeholder="Cari menu kopi..." aria-label="Cari menu">
+            <button type="button" class="category-card" data-category="Espresso">
+                <span class="cat-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                        <path d="M17 9h1a3 3 0 0 1 0 6h-1"/>
+                        <path d="M4 9h13v6a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V9Z"/>
+                        <path d="M7 4v2M11 4v2M15 4v2"/>
+                    </svg>
+                </span>
+                <span>Espresso</span>
+            </button>
+
+            <button type="button" class="category-card" data-category="Susu">
+                <span class="cat-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                        <path d="M7 6h10l-1.2 14a2 2 0 0 1-2 1.8h-3.6a2 2 0 0 1-2-1.8L7 6Z"/>
+                        <path d="M6 6h12M9 3h6l1 3H8l1-3Z"/>
+                        <path d="M8 12h8"/>
+                    </svg>
+                </span>
+                <span>Kopi Susu</span>
+            </button>
+
+            <button type="button" class="category-card" data-category="Non-Kopi">
+                <span class="cat-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                        <path d="M12 20c5 0 8-4 8-10-4 0-7 1-9 3-2 2-3 5-3 7h4Z"/>
+                        <path d="M4 20c0-5 3-9 8-12"/>
+                    </svg>
+                </span>
+                <span>Non-Kopi</span>
+            </button>
+
+            <button type="button" class="category-card" data-category="Favorit">
+                <span class="cat-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                        <path d="M12 20s-7-4.5-8.8-8.6C1.8 8.2 4 5 7.4 5c1.9 0 3.5 1 4.6 2.5C13.1 6 14.7 5 16.6 5 20 5 22.2 8.2 20.8 11.4 19 15.5 12 20 12 20Z"/>
+                    </svg>
+                </span>
+                <span>Favorit</span>
+            </button>
+
+            <a href="#bestseller" class="category-card">
+                <span class="cat-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round">
+                        <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+                    </svg>
+                </span>
+                <span>Best Seller</span>
+            </a>
+        </div>
+    </section>
+
+    <!-- KATALOG / MENU PILIHAN -->
+    <main class="section-container" id="katalog">
+        <div class="section-title-line">
+            <h2>Menu Pilihan</h2>
         </div>
 
         <p id="resultInfo" class="result-info"></p>
@@ -91,92 +187,104 @@
         <div class="product-grid" id="productGrid"></div>
     </main>
 
-    <!-- BANNER -->
-    <section class="banner">
-        <h2>Coba menu terbaik<br>kami hari ini</h2>
-        <a href="#katalog" class="btn-dark">Lihat katalog →</a>
-        <div class="banner-art">🫘</div>
-    </section>
-
-    <!-- PROMO -->
-    <section class="promo" id="promo">
-        <h2>Promo <span>akhir pekan</span></h2>
-        <p>Nikmati diskon 20% untuk menu pilihan setiap Sabtu dan Minggu.</p>
-
-        <div class="promo-grid">
-            <article class="promo-card">
-                <span class="badge">%20</span>
-                <div class="promo-art"><img src="images/cappuccino.png" alt="Cappuccino"></div>
-                <small>Espresso</small>
-                <h3>Cappuccino</h3>
-                <p><s>Rp26.000</s> <strong>Rp20.800</strong></p>
-            </article>
-            <article class="promo-card">
-                <span class="badge">%20</span>
-                <div class="promo-art"><img src="images/kopi-susu-gula-aren.png" alt="Kopi Susu Gula Aren"></div>
-                <small>Kopi Susu</small>
-                <h3>Kopi Susu Gula Aren</h3>
-                <p><s>Rp24.000</s> <strong>Rp19.200</strong></p>
-            </article>
-            <article class="promo-card">
-                <span class="badge">%20</span>
-                <div class="promo-art"><img src="images/matcha-latte.png" alt="Matcha Latte"></div>
-                <small>Non-Kopi</small>
-                <h3>Matcha Latte</h3>
-                <p><s>Rp25.000</s> <strong>Rp20.000</strong></p>
-            </article>
+    <!-- BANNER BEST SELLER -->
+    <section class="section-container" id="promo">
+        <div class="promo-banner">
+            <div class="promo-banner-text">
+                <h2>BEST SELLER</h2>
+                <p>Menu Paling Favorit &amp; Terlaris di KopiKita</p>
+                <a href="#bestseller" class="btn-dark">Lihat Best Seller →</a>
+            </div>
+            <div class="promo-banner-art">
+                <img src="images/kopi-susu-gula-aren.png" alt="Best Seller Kopi Susu Gula Aren">
+            </div>
         </div>
     </section>
 
-    <!-- TENTANG -->
-    <section class="about" id="tentang">
-        <div class="about-art"><img src="images/cappuccino.png" alt="Cappuccino"></div>
+    <!-- BEST SELLER -->
+    <section class="section-container" id="bestseller">
+        <div class="section-title-line">
+            <h2>Best Seller</h2>
+        </div>
 
-        <div class="about-text">
-            <h2>Kami peduli pada kualitas <strong>produk kami</strong></h2>
-            <p>
-                KopiKita adalah katalog dan pemesanan kopi yang memudahkan Anda
-                melihat menu, memilih varian, dan menyusun pesanan lewat keranjang.
-            </p>
+        <div class="bestseller-grid" id="bestSellerGrid"></div>
+    </section>
 
-            <div class="features">
-                <div class="feature"><span class="f-icon">💬</span><div><h3>Komunitas aktif</h3><p>Mudah dihubungi kapan saja.</p></div></div>
-                <div class="feature"><span class="f-icon dark">📦</span><div><h3>Kemasan rapi</h3><p>Dikemas aman sampai tujuan.</p></div></div>
-                <div class="feature"><span class="f-icon">⭐</span><div><h3>Kualitas premium</h3><p>Kopi pilihan sesuai harapan Anda.</p></div></div>
-                <div class="feature"><span class="f-icon">🌱</span><div><h3>Bahan terbaik</h3><p>Dibuat dari bahan berkualitas.</p></div></div>
+    <!-- KEUNGGULAN -->
+    <section class="section-container" id="tentang">
+        <div class="trust-bar">
+            <div class="trust-item">
+                <span class="trust-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                        <path d="M3 7h11v10H3zM14 10h4l3 3v4h-7v-7Z"/>
+                        <circle cx="7.5" cy="18.5" r="1.5"/>
+                        <circle cx="17.5" cy="18.5" r="1.5"/>
+                    </svg>
+                </span>
+                <div>
+                    <h3>Kemasan Rapi</h3>
+                    <p>Dikemas aman sampai tujuan</p>
+                </div>
             </div>
 
-            <a href="#katalog" class="btn-dark">Lihat katalog →</a>
+            <div class="trust-item">
+                <span class="trust-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                        <path d="M12 3 5 6v6c0 4.5 3 7.8 7 9 4-1.2 7-4.5 7-9V6l-7-3Z"/>
+                        <path d="m9 12 2 2 4-4"/>
+                    </svg>
+                </span>
+                <div>
+                    <h3>Kualitas Premium</h3>
+                    <p>Biji kopi segar pilihan terbaik</p>
+                </div>
+            </div>
+
+            <div class="trust-item">
+                <span class="trust-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                        <path d="M4 13a8 8 0 0 1 16 0"/>
+                        <rect x="3" y="13" width="4" height="6" rx="1.5"/>
+                        <rect x="17" y="13" width="4" height="6" rx="1.5"/>
+                        <path d="M17 19a3 3 0 0 1-3 3h-2"/>
+                    </svg>
+                </span>
+                <div>
+                    <h3>Layanan Cepat</h3>
+                    <p>Mudah dihubungi setiap hari</p>
+                </div>
+            </div>
         </div>
     </section>
 
     <!-- NEWSLETTER -->
-    <section class="newsletter">
-        <h2>Gabung dan dapatkan diskon 25%</h2>
-        <p>Berlangganan newsletter kami untuk mendapat kode diskon 25%.</p>
+    <section class="section-container" id="newsletter">
+        <div class="newsletter">
+            <h2>Gabung &amp; Dapatkan Diskon 25%</h2>
+            <p>Berlangganan newsletter KopiKita untuk info menu baru dan kode diskon 25%.</p>
 
-        <form id="newsletterForm" class="newsletter-form">
-            <input type="email" id="newsletterEmail" placeholder="Alamat email" required aria-label="Alamat email">
-            <button type="submit">Berlangganan</button>
-        </form>
-        <p id="newsletterMessage" class="newsletter-message"></p>
+            <form id="newsletterForm" class="newsletter-form">
+                <input type="email" id="newsletterEmail" placeholder="Masukkan alamat email Anda" required aria-label="Alamat email">
+                <button type="submit">Berlangganan</button>
+            </form>
+            <p id="newsletterMessage" class="newsletter-message"></p>
+        </div>
     </section>
 
     <!-- FOOTER -->
     <footer class="footer">
         <div class="footer-cols">
+            <div><h4>KopiKita</h4><a href="#tentang">Tentang kami</a><a href="#katalog">Menu pilihan</a><a href="#promo">Best seller</a></div>
+            <div><h4>Layanan</h4><a href="#katalog">Katalog kopi</a><a href="#bestseller">Best seller</a><a href="#newsletter">Kode diskon</a></div>
             <div><h4>Privasi</h4><a href="#">Syarat penggunaan</a><a href="#">Kebijakan privasi</a><a href="#">Cookie</a></div>
-            <div><h4>Layanan</h4><a href="#katalog">Katalog</a><a href="#katalog">Pesan dulu</a><a href="#katalog">Menu</a></div>
-            <div><h4>Tentang kami</h4><a href="#">Temukan lokasi</a><a href="#tentang">Tentang</a><a href="#tentang">Cerita kami</a></div>
-            <div><h4>Informasi</h4><a href="#">Harga</a><a href="#">Karier</a><a href="#">Jual produk Anda</a></div>
-            <div><h4>Media sosial</h4><a href="#">Instagram</a><a href="#">Facebook</a><a href="#">YouTube</a></div>
+            <div><h4>Media Sosial</h4><a href="#">Instagram</a><a href="#">Facebook</a><a href="#">YouTube</a></div>
         </div>
-        <div class="footer-bottom">© 2026 KopiKita</div>
+        <div class="footer-bottom">© 2026 KopiKita. Semua hak dilindungi.</div>
     </footer>
 
     <!-- PANEL KERANJANG -->
     <aside class="cart-panel" id="cartPanel" aria-hidden="true">
-        <div class="cart-header">
+        <div class="cart-header">P
             <h2>Keranjang Pesanan</h2>
             <button id="closeCart" class="close-button" aria-label="Tutup keranjang">✕</button>
         </div>
